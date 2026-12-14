@@ -12,7 +12,6 @@ import {
 } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   QrCode,
   ArrowRight,
@@ -27,7 +26,7 @@ import {
 import { FontFamily } from '../constants/fonts';
 import Text from '../components/AppText';
 
-const QR_EXPIRY_SECONDS = 30;
+const QR_EXPIRY_SECONDS = 3;
 
 export default function AttendanceScreen() {
   const { width } = useWindowDimensions();
@@ -287,6 +286,7 @@ export default function AttendanceScreen() {
                         accessibilityLabel="Generate attendance QR code again"
                       >
                         <RefreshCw size={60} color="#FFE9E3" strokeWidth={2} />
+                        <Text style={styles.qrRetryLabel}>Generate QR</Text>
                       </TouchableOpacity>
                     ) : (
                       <View style={styles.qrCodeTile}>
@@ -573,6 +573,14 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 225, 215, 0.3)',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 12,
+  },
+
+  qrRetryLabel: {
+    color: '#FFE9E3',
+    fontSize: 18,
+    fontFamily: FontFamily.OutfitSemiBold,
+    textAlign: 'center',
   },
 
   qrExpiryBar: {
